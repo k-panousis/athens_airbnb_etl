@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Data (downloaded by extract.py)
+data/source/*
+!data/source/.gitkeep
+data/warehouse/*
+!data/warehouse/.gitkeep
+
+# Secrets
+.env
+
+# Logs
+logs/

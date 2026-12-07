@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Athens Airbnb",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "airbnb_dwh",
+      "Username": "airbnb",
+      "SSLMode": "prefer"
+    }
+  }
+}

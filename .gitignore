@@ -234,3 +234,7 @@ data/warehouse/*
 
 # Logs
 logs/
+
+
+# Keep the database export in the repository
+!data/warehouse/*.dump

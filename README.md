@@ -9,56 +9,28 @@ ETL pipeline for Inside Airbnb Athens data: extract, clean, and load into Postgr
 [Inside Airbnb](https://insideairbnb.com/get-the-data/) – Athens, Attica, Greece (licensed under CC BY 4.0)
 
 
+## Prerequisites
+- [Git](https://git-scm.com/)
+- [Python 3.11+](https://www.python.org/downloads/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running)
 
-
-
-\## Prerequisites
-
-\- \[Git](https://git-scm.com/)
-
-\- \[Python 3.11+](https://www.python.org/downloads/)
-
-\- \[Docker Desktop](https://www.docker.com/products/docker-desktop/) (running)
-
-
-
-\## How to Run
-
+## How to Run
 ```bash
+# 1. Clone the repository
+git clone https://github.com/k-panousis/athens_airbnb_etl.git
+cd athens_airbnb_etl
 
-\# 1. Clone the repository
-
-git clone https://github.com/k-panousis/athens\_airbnb\_etl.git
-
-cd athens\_airbnb\_etl
-
-
-
-\# 2. Create your .env file and set your own passwords
-
+# 2. Create your .env file and set your own passwords
 cp .env.example .env
 
-
-
-\# 3. Start PostgreSQL and pgAdmin
-
+# 3. Start PostgreSQL and pgAdmin
 docker compose up -d
 
-
-
-\# 4. Create a virtual environment and install dependencies
-
+# 4. Create a virtual environment and install dependencies
 python -m venv .venv
-
 source .venv/Scripts/activate   # Windows (Git Bash)
-
-\# source .venv/bin/activate     # macOS / Linux
-
+# source .venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
-
 ```
 
-
-
-pgAdmin is available at http://localhost:5050 (login with `PGADMIN\_EMAIL` / `PGADMIN\_PASSWORD` from `.env`).
-
+pgAdmin is available at http://localhost:5050 (login with `PGADMIN_EMAIL` / `PGADMIN_PASSWORD` from `.env`).

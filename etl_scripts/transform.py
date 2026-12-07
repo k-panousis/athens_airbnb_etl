@@ -1,7 +1,5 @@
-"""
-Transform step: clean the raw Inside Airbnb data and shape it into a star schema.
-Run from the project root:  python etl_scripts/transform.py
-"""
+# Transform step: clean the raw Inside Airbnb data and shape it into a star schema.
+
 import sys
 
 import pandas as pd
@@ -59,7 +57,7 @@ def clean_listings(raw: pd.DataFrame) -> pd.DataFrame:
 
     too_long = df["minimum_nights"] > MAX_MINIMUM_NIGHTS
     logger.info("minimum_nights: %d values above %d set to NULL", too_long.sum(), MAX_MINIMUM_NIGHTS)
-    df["minimum_nights"] = df["minimum_nights"].mask(too_long)
+    df["minimum_nights"] = df["minimum_nights"].mask(too_long).astype("Int64")
 
     for col in ("first_review", "last_review"):
         df[col] = pd.to_datetime(df[col], errors="coerce")
